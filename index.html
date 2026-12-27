@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#142942">
 <title>机器学习 · Machine Learning · 2027 春</title>
 <meta name="description" content="机器学习本科课程，2027 年春季学期。按章浏览中英文交互讲义、课堂放映、PDF 和实验 Notebook。">
-<link rel="stylesheet" href="course.css?v=spring1">
-<script src="course.js?v=spring1" defer></script>
+<link rel="stylesheet" href="course.css?v=ramp1">
+<script src="course.js?v=ramp1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#modules">跳到课程目录</a>
@@ -16,28 +16,34 @@
 <div class="title">
 <div class="byline"><span lang="en">HAIHUA XIE</span><span>USTB</span><span>2027 年春季</span></div>
 <h1>机器学习 <span lang="en">Machine Learning</span></h1>
-<p>只测了几组拉力和弹簧伸长量，能预测其他拉力下的伸长量吗？从一条拟合直线出发，学习怎样从数据中发现规律，再用新的观测检验预测。</p>
+<p>小球沿斜面滚下，路程随时间怎样变化？从六个观测点中留出一个，用其余五个拟合曲线。四次多项式能穿过这五个点，它对留出点的预测会比二次曲线更准吗？</p>
 <div class="facts">本科课程　 /　 16 周　 /　 48 学时　 /　 14 章</div>
 </div>
-<figure aria-label="弹簧测量与线性回归">
-<svg id="plot" viewBox="0 0 248 222" role="img" aria-label="弹簧在弹性范围内的模拟测量。横轴为拉力，纵轴为伸长量。白线为过原点的最小二乘拟合。">
-<defs><pattern id="grid" width="36" height="36" x="44" y="10" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" stroke="#93afc9" opacity=".38" fill="none"/></pattern></defs>
-<path d="M44 10H224V190H44Z" fill="url(#grid)" stroke="#7c99b3" stroke-width=".7"/>
-<g text-anchor="middle"><text x="44" y="204">0</text><text x="80" y="204">2</text><text x="116" y="204">4</text><text x="152" y="204">6</text><text x="188" y="204">8</text><text x="224" y="204">10</text>
-<text x="134" y="220">拉力 (N)</text><text transform="translate(12,100) rotate(-90)">伸长量 (mm)</text></g>
-<g text-anchor="end"><text x="37" y="194">0</text><text x="37" y="158">5</text><text x="37" y="122">10</text><text x="37" y="86">15</text><text x="37" y="50">20</text><text x="37" y="14">25</text></g>
-<path id="fit" stroke="white" stroke-width="1.8" fill="none"/>
+<figure aria-label="第 10、11 章 · 伽利略斜面实验">
+<svg id="plot" viewBox="0 0 268 232" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">伽利略斜面实验的多项式拟合</title>
+<desc id="chart-desc">横轴为时间，纵轴为路程占斜面全长的比例。白线用五个训练点拟合，金色虚线标出留出点的预测误差。</desc>
+<g id="axes"></g>
+<path id="fit" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
 <g id="samples"></g>
-<path id="guides" stroke="#ffce83" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
-<circle id="prediction" r="5.5" fill="#ffce83" stroke="#142942" stroke-width="1.5"/>
+<text x="152" y="228" text-anchor="middle">时间 (s)</text>
+<text transform="translate(11,100) rotate(-90)" text-anchor="middle">路程 / 全长</text>
 </svg>
 <figcaption>
-<div class="demo-label">弹簧实验 · 线性回归</div>
-<div class="legend"><span>● 模拟测量</span>　<span>● 预测</span></div>
-<p>白线由测量点拟合得到。拖动滑块，改变拉力。</p>
-<label for="force">拉力 <strong id="force-value">5 N</strong></label>
-<input id="force" type="range" min="0" max="10" step="0.5" value="5">
-<output for="force" id="score">预测伸长量 <strong id="extension"></strong></output>
+<div class="demo-label">伽利略斜面实验</div>
+<div class="legend"><span>● 训练点</span> <span>◆ 留出点</span> <span>○ 预测</span></div>
+<div class="degree-label">多项式次数</div>
+<div class="switch degree" role="group" aria-label="多项式次数">
+<button type="button" data-degree="1" aria-pressed="false">1</button>
+<button type="button" data-degree="2" aria-pressed="true">2</button>
+<button type="button" data-degree="3" aria-pressed="false">3</button>
+<button type="button" data-degree="4" aria-pressed="false">4</button>
+</div>
+<label for="held">留出点<select id="held" aria-label="留出点的观测时间"></select></label>
+<output id="score" for="held" aria-live="polite">
+<span>实测 <b id="actual"></b>　预测 <b id="predicted"></b></span>
+<span title="六个观测点轮流留出，每次用其余五点重新拟合。六次预测误差的平方取平均。">留一均方误差 <strong id="mse"></strong></span>
+</output>
 </figcaption>
 </figure>
 </div>
