@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#142942">
 <title>机器学习 · Machine Learning · 2027 春</title>
 <meta name="description" content="机器学习本科课程，2027 年春季学期。按章浏览中英文交互讲义、课堂放映、PDF 和实验 Notebook。">
-<link rel="stylesheet" href="course.css?v=rolling1">
-<script src="course.js?v=rolling1" defer></script>
+<link rel="stylesheet" href="course.css?v=ramp1">
+<script src="course.js?v=ramp1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#modules">跳到课程目录</a>
@@ -16,61 +16,16 @@
 <div class="title">
 <div class="byline"><span lang="en">HAIHUA XIE</span><span>USTB</span><span>2027 年春季</span></div>
 <h1>机器学习 <span lang="en">Machine Learning</span></h1>
-<p>小球沿斜面滚下，路程随时间怎样变化？用五个点拟合曲线，预测第六个点。能穿过全部训练点的四次曲线，会比二次曲线预测得更准吗？</p>
+<p>小球沿斜面滚下，路程随时间怎样变化？从六个观测点中留出一个，用其余五个拟合曲线。四次多项式能穿过这五个点，它对留出点的预测会比二次曲线更准吗？</p>
 <div class="facts">本科课程　 /　 16 周　 /　 48 学时　 /　 14 章</div>
-<div class="motion" role="group" aria-label="小球滚动演示">
-<svg class="incline" viewBox="0 0 520 135" role="img" aria-labelledby="ramp-title ramp-desc">
-<title id="ramp-title">小球沿 5.5 米斜面滚动</title>
-<desc id="ramp-desc">斜面倾角为示意。小球按六个观测点平滑插值，金色刻度对应留出点。白色三角标记模型预测位置。</desc>
-<defs>
-  <radialGradient id="sphere" cx=".30" cy=".24" r=".79">
-    <stop stop-color="#f3fffa"/><stop offset=".29" stop-color="#8df1df"/>
-    <stop offset=".77" stop-color="#26aaad"/><stop offset="1" stop-color="#0a586d"/>
-  </radialGradient>
-  <linearGradient id="support" x2="0" y2="1">
-    <stop stop-color="#7ca8c9" stop-opacity=".29"/><stop offset="1" stop-color="#628db3" stop-opacity=".055"/>
-  </linearGradient>
-</defs>
-<path d="M19 34L499 106H19Z" fill="url(#support)" stroke="#7494af" stroke-width=".8"/>
-<path d="M9 106H512" stroke="#83a2bc" stroke-width="1"/>
-<path d="M19 34L499 106" stroke="#a8c3d9" stroke-width="4" stroke-linecap="round"/>
-<path id="rolled" stroke="#83e2d4" fill="none" stroke-width="4" stroke-linecap="round"/>
-<g id="markers"></g>
-<g id="model-flag" fill="#fff" stroke="#142942" stroke-width="1.2"><path d="M0 3L-6 14H6Z"/></g>
-<g id="ball-position">
-  <ellipse cy="14" rx="12" ry="2.25" fill="#091f34" opacity=".5"/>
-  <circle cy="-2" r="14" stroke="#b4f8ed" stroke-width="1" fill="url(#sphere)"/>
-  <g transform="translate(0 -2)"><g id="ball-spin">
-    <path d="M-13 0Q0 -10 13 0Q0 -4 -13 0" fill="#155673" opacity=".8"/>
-    <circle cy="8" r="2.9" fill="#134860"/>
-  </g></g>
-  <ellipse cx="-5" cy="-8" rx="3.6" ry="2.3" fill="#fff" opacity=".7"/>
-</g>
-<g class="rail-type"><text x="18" y="132">0 m</text><text x="502" y="132" text-anchor="end">5.5 m</text>
-<text id="range-note" x="490" y="28" text-anchor="end" fill="#ffda98"></text></g>
-</svg>
-<div class="transport">
-<button id="play" type="button">▶ 播放</button>
-<button id="restart" type="button" aria-label="从起点重播">↻ 重播</button>
-<input type="range" id="time" aria-label="实验时间（秒）" min="0" max="7.145" step="0.001" value="0">
-<span id="clock">0.000 s</span>
-<button type="button" id="jump">到留出点</button>
-</div>
-</div>
 </div>
 <figure aria-label="第 10、11 章 · 伽利略斜面实验">
 <svg id="plot" viewBox="0 0 268 232" role="img" aria-labelledby="chart-title chart-desc">
 <title id="chart-title">伽利略斜面实验的多项式拟合</title>
-<desc id="chart-desc">横轴为时间，纵轴为路程占斜面全长的比例。白线用五个训练点拟合。移动的青色点表示小球位置，白圈表示对应时刻的模型预测。</desc>
+<desc id="chart-desc">横轴为时间，纵轴为路程占斜面全长的比例。白线用五个训练点拟合，金色虚线标出留出点的预测误差。</desc>
 <g id="axes"></g>
 <path id="fit" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
 <g id="samples"></g>
-<g id="cursor" pointer-events="none">
-<path id="time-guide" stroke="#c6dfef" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
-<path id="error-bar" stroke="#ffce83" stroke-width="2.5"/>
-<circle id="fit-dot" r="8.3" stroke="#fff" stroke-width="1.8" fill="none"/>
-<circle id="position-dot" r="4.7" fill="#83e2d4" stroke="#132d45" stroke-width="1.3"/>
-</g>
 <text x="152" y="228" text-anchor="middle">时间 (s)</text>
 <text transform="translate(11,100) rotate(-90)" text-anchor="middle">路程 / 全长</text>
 </svg>
@@ -86,16 +41,10 @@
 </div>
 <label for="held">留出点<select id="held" aria-label="留出点的观测时间"></select></label>
 <output id="score" for="held" aria-live="polite">
-<span>留出点实测 <b id="actual"></b></span>
-<span>留出点预测 <b id="predicted"></b></span>
+<span>实测 <b id="actual"></b>　预测 <b id="predicted"></b></span>
 <span title="六个观测点轮流留出，每次用其余五点重新拟合。六次预测误差的平方取平均。">留一均方误差 <strong id="mse"></strong></span>
 </output>
 </figcaption>
-<div class="live-position">
-  <div><span>● 小球位置</span><b id="live-ball"></b></div>
-  <div><span>△ 模型预测</span><b id="live-model"></b></div>
-</div>
-<p class="motion-hint">小球按六个观测点插值滚动。拖动时间轴，比较同一时刻的路程占比。</p>
 </figure>
 </div>
 <nav aria-label="课程模块">
