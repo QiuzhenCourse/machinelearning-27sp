@@ -1,0 +1,376 @@
+[
+  {
+    "name": "start",
+    "title": "机器学习导论",
+    "fig": "cover",
+    "caption": "从已知样本到新样本",
+    "part": "章节封面",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "contents",
+    "title": "本章内容",
+    "fig": "",
+    "caption": "",
+    "part": "章节目录",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "sec-1-1",
+    "title": "1.1　引言",
+    "fig": "learn",
+    "caption": "学习阶段形成规则，使用阶段处理新输入",
+    "part": "1.1　引言",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "sec-1-2",
+    "title": "1.2　用机器学习区分猫和狗",
+    "fig": "m1",
+    "caption": "MLR 图 1.1　从带类别标记的实例开始",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "collection",
+    "title": "数据收集：什么算一个样本？",
+    "fig": "m1",
+    "caption": "MLR 图 1.1　训练集中的 6 只猫和 6 只狗",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "数据收集",
+    "lesson": 1
+  },
+  {
+    "name": "design",
+    "title": "特征设计：保留照片中的哪些信息？",
+    "fig": "m2",
+    "caption": "MLR 图 1.2　横轴为相对鼻子大小，纵轴为耳形",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "特征设计",
+    "lesson": 1
+  },
+  {
+    "name": "space",
+    "title": "特征空间：从一张照片到一个点",
+    "fig": "m2",
+    "caption": "MLR 图 1.2　每张照片的位置代表一对特征值",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "特征设计",
+    "lesson": 1
+  },
+  {
+    "name": "training",
+    "title": "模型训练：用一条直线作出决定",
+    "fig": "m3",
+    "caption": "MLR 图 1.3　黑线是决策边界，蓝区判为猫，红区判为狗",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "模型训练",
+    "lesson": 1
+  },
+  {
+    "name": "boundary",
+    "title": "决策边界：训练全对的直线有多少条？",
+    "fig": "cats",
+    "caption": "按 MLR 图 1.2、1.5 估读，两个特征均缩放至 0–1",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "模型训练",
+    "lesson": 1
+  },
+  {
+    "name": "validation",
+    "title": "模型验证：先隐藏答案",
+    "fig": "m4",
+    "caption": "MLR 图 1.4　未参与训练的 6 张照片",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "模型验证",
+    "lesson": 1
+  },
+  {
+    "name": "accuracy",
+    "title": "波士顿梗犬为什么被判成猫？",
+    "fig": "m5",
+    "caption": "MLR 图 1.5　箭头所指的狗落在猫的区域",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "模型验证",
+    "lesson": 1
+  },
+  {
+    "name": "split",
+    "title": "三组数据，三个不同的决定",
+    "fig": "split",
+    "caption": "三组样本互不重叠，图中长度不代表固定比例",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "模型验证",
+    "lesson": 1
+  },
+  {
+    "name": "pipeline",
+    "title": "从一次误判回到学习流程",
+    "fig": "m6",
+    "caption": "MLR 图 1.6　训练与验证采用同一套特征",
+    "part": "1.2　用机器学习区分猫和狗",
+    "sub": "学习流程",
+    "lesson": 1
+  },
+  {
+    "name": "sec-1-3",
+    "title": "1.3　机器学习问题的基本分类",
+    "fig": "taxonomy",
+    "caption": "按本章讨论的学习信号和输出形式划分",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "",
+    "lesson": 2
+  },
+  {
+    "name": "supervised",
+    "title": "1.3.1　监督学习：输出决定任务",
+    "fig": "super",
+    "caption": "自绘　连续数值预测与离散类别判别",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "classification",
+    "title": "分类：确定新样本属于哪一类",
+    "fig": "m10",
+    "caption": "MLR 图 1.10　两种颜色表示类别，背景颜色表示预测",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "revenue",
+    "title": "回归：从营收估计每股价格",
+    "fig": "m7",
+    "caption": "MLR 图 1.7　横轴为营收，纵轴为股价",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "debt",
+    "title": "例 1.1：美国学生贷款债务的增长",
+    "fig": "m8",
+    "caption": "MLR 图 1.8　2006–2014 年的季度数据，单位为万亿美元",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "kleiber",
+    "title": "例 1.2：体重与代谢率的标度关系",
+    "fig": "m9",
+    "caption": "MLR 图 1.9　横纵轴分别为体重和代谢率的对数",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "business",
+    "title": "例 1.3–1.4：票房、价格与工业性能",
+    "fig": "",
+    "caption": "",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "detect",
+    "title": "例 1.5：用局部分类定位人脸",
+    "fig": "m11",
+    "caption": "MLR 图 1.11　图像窗口与特征空间中的点一一对应",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "diagnosis",
+    "title": "例 1.6：医学影像中的辅助分类",
+    "fig": "m12",
+    "caption": "MLR 图 1.12　教材所引 ADHD 研究的脑影像示例",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "digits",
+    "title": "例 1.7：手写数字识别",
+    "fig": "m13",
+    "caption": "MLR 图 1.13　每一列展示同一数字的不同写法",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "applications",
+    "title": "更多示例：不同应用中的二分类",
+    "fig": "",
+    "caption": "",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.1　监督学习",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "unsupervised",
+    "title": "1.3.2　无监督学习：从输入中发现结构",
+    "fig": "unsuper",
+    "caption": "自绘　同一组点可以压缩为坐标，也可以划分为组",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.2　无监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "reduction",
+    "title": "降维：低维坐标保留了什么？",
+    "fig": "m14",
+    "caption": "MLR 图 1.14　二维投影到直线，三维投影到平面",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.2　无监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "clusters",
+    "title": "聚类：哪些点应归入同一组？",
+    "fig": "m15",
+    "caption": "MLR 图 1.15　左列为输入，右列为两种分组示意",
+    "part": "1.3　机器学习问题的基本分类",
+    "sub": "1.3.2　无监督学习",
+    "lesson": 2
+  },
+  {
+    "name": "sec-1-4",
+    "title": "1.4　机器学习的目标——泛化",
+    "fig": "m5",
+    "caption": "MLR 图 1.5　这只狗暴露了现有规则的局限",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "",
+    "lesson": 2
+  },
+  {
+    "name": "capacity",
+    "title": "欠拟合与过拟合：拟合越精细，预测越准确吗？",
+    "fig": "bins",
+    "caption": "自拟分段回归　实点训练，空心点验证，阶梯线为预测",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "欠拟合与过拟合",
+    "lesson": 3
+  },
+  {
+    "name": "noise",
+    "title": "过拟合原因 1：训练噪声",
+    "fig": "digitsNoise",
+    "caption": "DLWP 图 5.2、5.3　上为异常图像，下为错标示例",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "过拟合的原因",
+    "lesson": 3
+  },
+  {
+    "name": "outliers",
+    "title": "过拟合原因 2：离群点",
+    "fig": "d4",
+    "caption": "DLWP 图 5.4　左侧边界平滑，右侧边界绕过个别样本",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "过拟合的原因",
+    "lesson": 3
+  },
+  {
+    "name": "ambiguity",
+    "title": "过拟合原因 3：特征歧义（同一位置可能出现两类样本）",
+    "fig": "d5",
+    "caption": "DLWP 图 5.5　阴影带内的类别存在重叠",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "过拟合的原因",
+    "lesson": 3
+  },
+  {
+    "name": "spurious",
+    "title": "过拟合原因 4：稀有特征与虚假相关",
+    "fig": "d6",
+    "caption": "DLWP 图 5.6　红虚线追加零值，蓝实线追加随机噪声",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "过拟合的原因",
+    "lesson": 3
+  },
+  {
+    "name": "memorize",
+    "title": "记住标签，是否就学会了识别？",
+    "fig": "shuffle",
+    "caption": "MNIST 思想实验　仅打乱训练标签，验证标签保持正确",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "记忆与泛化",
+    "lesson": 3
+  },
+  {
+    "name": "coverage",
+    "title": "优化模型泛化能力：（1）优化训练数据——覆盖比重复更重要",
+    "fig": "d11",
+    "caption": "DLWP 图 5.11　同一条曲线上的稀疏采样与密集采样",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "优化模型泛化能力",
+    "lesson": 3
+  },
+  {
+    "name": "features",
+    "title": "优化模型泛化能力：（2）整理数据与设计特征",
+    "fig": "d17",
+    "caption": "DLWP 图 5.17　像素、指针端点坐标和角度三种表示",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "优化模型泛化能力",
+    "extra": true,
+    "lesson": 3
+  },
+  {
+    "name": "regularize",
+    "title": "优化模型泛化能力：（3）正则化——为过大的权重增加代价",
+    "fig": "d20",
+    "caption": "DLWP 图 5.20　红虚线为原模型，蓝实线加入 L2 惩罚",
+    "part": "1.4　机器学习的目标——泛化",
+    "sub": "优化模型泛化能力",
+    "lesson": 3
+  },
+  {
+    "name": "sec-1-5",
+    "title": "1.5　数学优化",
+    "fig": "minimum",
+    "caption": "自绘　候选参数、目标函数值与最小点",
+    "part": "1.5　数学优化",
+    "sub": "",
+    "lesson": 3
+  },
+  {
+    "name": "lab",
+    "title": "一个参数点对应哪条回归线？",
+    "fig": "surface",
+    "caption": "自拟数据　左为拟合直线，右为均方误差曲面",
+    "part": "1.5　数学优化",
+    "sub": "回归",
+    "lesson": 3
+  },
+  {
+    "name": "opt-class",
+    "title": "分类优化：让边界与类别相符",
+    "fig": "m17",
+    "caption": "MLR 图 1.17　左列代价较小，右列代价较大",
+    "part": "1.5　数学优化",
+    "sub": "分类",
+    "lesson": 3
+  },
+  {
+    "name": "sec-1-6",
+    "title": "1.6　本章小结",
+    "fig": "cycle",
+    "caption": "把新样本上的错误带回数据、表示和模型选择",
+    "part": "1.6　本章小结",
+    "sub": "",
+    "lesson": 3
+  }
+]

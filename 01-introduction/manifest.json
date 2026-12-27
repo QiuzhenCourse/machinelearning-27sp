@@ -1,0 +1,376 @@
+[
+  {
+    "name": "start",
+    "title": "Introduction to Machine Learning",
+    "fig": "cover",
+    "caption": "Learning a rule from labeled examples",
+    "part": "Cover",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "contents",
+    "title": "Chapter outline",
+    "fig": "",
+    "caption": "",
+    "part": "Outline",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "sec-1-1",
+    "title": "1.1 Introduction",
+    "fig": "learn",
+    "caption": "A learning algorithm produces a model for future inputs.",
+    "part": "1.1 Introduction",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "sec-1-2",
+    "title": "1.2 Distinguishing cats from dogs",
+    "fig": "m1",
+    "caption": "MLR Fig. 1.1 · Labeled training images",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "",
+    "lesson": 1
+  },
+  {
+    "name": "collection",
+    "title": "Data collection: What counts as an example?",
+    "fig": "m1",
+    "caption": "MLR Fig. 1.1 · Six cats and six dogs",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Data collection",
+    "lesson": 1
+  },
+  {
+    "name": "design",
+    "title": "Feature design: What should we keep?",
+    "fig": "m2",
+    "caption": "MLR Fig. 1.2 · Nose size and ear shape",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Feature design",
+    "lesson": 1
+  },
+  {
+    "name": "space",
+    "title": "Feature space: From a photograph to a point",
+    "fig": "m2",
+    "caption": "MLR Fig. 1.2 · Each image has two coordinates.",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Feature design",
+    "lesson": 1
+  },
+  {
+    "name": "training",
+    "title": "Model training: A linear decision boundary",
+    "fig": "m3",
+    "caption": "MLR Fig. 1.3 · Blue predicts cat, red predicts dog.",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Model training",
+    "lesson": 1
+  },
+  {
+    "name": "boundary",
+    "title": "Decision boundaries: How many lines fit perfectly?",
+    "fig": "cats",
+    "caption": "Coordinates estimated from MLR Figs. 1.2 and 1.5, scaled to 0–1",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Model training",
+    "lesson": 1
+  },
+  {
+    "name": "validation",
+    "title": "Model validation: Withhold the answers",
+    "fig": "m4",
+    "caption": "MLR Fig. 1.4 · Six previously unseen photographs",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Model validation",
+    "lesson": 1
+  },
+  {
+    "name": "accuracy",
+    "title": "Why did the model call a Boston terrier a cat?",
+    "fig": "m5",
+    "caption": "MLR Fig. 1.5 · The arrow marks the misclassified dog.",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Model validation",
+    "lesson": 1
+  },
+  {
+    "name": "split",
+    "title": "Three datasets for three decisions",
+    "fig": "split",
+    "caption": "Disjoint sets. Sizes vary by application.",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Model validation",
+    "lesson": 1
+  },
+  {
+    "name": "pipeline",
+    "title": "From one error back to the learning process",
+    "fig": "m6",
+    "caption": "MLR Fig. 1.6 · Apply the same features to both sets.",
+    "part": "1.2 Distinguishing Cats from Dogs: A Machine Learning Approach",
+    "sub": "Pipeline",
+    "lesson": 1
+  },
+  {
+    "name": "sec-1-3",
+    "title": "1.3 The basic taxonomy of machine learning problems",
+    "fig": "taxonomy",
+    "caption": "Two learning settings and four common tasks",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "",
+    "lesson": 2
+  },
+  {
+    "name": "supervised",
+    "title": "1.3.1 Supervised learning: What is the target?",
+    "fig": "super",
+    "caption": "Continuous predictions and discrete decisions",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "classification",
+    "title": "Classification: Which class does the new point belong to?",
+    "fig": "m10",
+    "caption": "MLR Fig. 1.10 · Color encodes class membership.",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "revenue",
+    "title": "Regression: Estimating share price from revenue",
+    "fig": "m7",
+    "caption": "MLR Fig. 1.7 · Revenue on the horizontal axis, share price on the vertical",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "debt",
+    "title": "Example 1.1: The rise of US student loan debt",
+    "fig": "m8",
+    "caption": "MLR Fig. 1.8 · Quarterly observations, 2006–2014, trillions of US dollars",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "kleiber",
+    "title": "Example 1.2: Kleiber’s law",
+    "fig": "m9",
+    "caption": "MLR Fig. 1.9 · Log body mass and log metabolic rate",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "business",
+    "title": "Examples 1.3–1.4: Sales and industrial performance",
+    "fig": "",
+    "caption": "",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "detect",
+    "title": "Example 1.5: Object detection with local classifiers",
+    "fig": "m11",
+    "caption": "MLR Fig. 1.11 · A window in the image becomes a point in feature space.",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "diagnosis",
+    "title": "Example 1.6: Computer-aided diagnosis",
+    "fig": "m12",
+    "caption": "MLR Fig. 1.12 · Brain images from the ADHD study cited in the text",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "digits",
+    "title": "Example 1.7: Handwritten digit recognition",
+    "fig": "m13",
+    "caption": "MLR Fig. 1.13 · Different ways to write each digit",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "applications",
+    "title": "More examples: Binary decisions across domains",
+    "fig": "",
+    "caption": "",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.1 Supervised learning",
+    "extra": true,
+    "lesson": 2
+  },
+  {
+    "name": "unsupervised",
+    "title": "1.3.2 Unsupervised learning: Finding structure",
+    "fig": "unsuper",
+    "caption": "Two views of the same observations",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.2 Unsupervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "reduction",
+    "title": "Dimensionality reduction: What does a projection keep?",
+    "fig": "m14",
+    "caption": "MLR Fig. 1.14 · Projecting onto a line or a plane",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.2 Unsupervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "clusters",
+    "title": "Clustering: Which points belong together?",
+    "fig": "m15",
+    "caption": "MLR Fig. 1.15 · Inputs on the left and possible groupings on the right",
+    "part": "1.3 The Basic Taxonomy of Machine Learning Problems",
+    "sub": "1.3.2 Unsupervised learning",
+    "lesson": 2
+  },
+  {
+    "name": "sec-1-4",
+    "title": "1.4 Generalization: The goal of machine learning",
+    "fig": "m5",
+    "caption": "MLR Fig. 1.5 · Revisiting the terrier",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "",
+    "lesson": 2
+  },
+  {
+    "name": "capacity",
+    "title": "Underfitting and overfitting: Does a closer fit help?",
+    "fig": "bins",
+    "caption": "Synthetic regression · Filled points train the model. Open points evaluate it.",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Underfitting and overfitting",
+    "lesson": 3
+  },
+  {
+    "name": "noise",
+    "title": "Why models overfit (1): Noisy training data",
+    "fig": "digitsNoise",
+    "caption": "DLWP Figs. 5.2 and 5.3 · Unusual images above, incorrect labels below",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Causes of overfitting",
+    "lesson": 3
+  },
+  {
+    "name": "outliers",
+    "title": "Why models overfit (2): Outliers",
+    "fig": "d4",
+    "caption": "DLWP Fig. 5.4 · A smooth boundary and one that follows individual points",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Causes of overfitting",
+    "lesson": 3
+  },
+  {
+    "name": "ambiguity",
+    "title": "Why models overfit (3): Ambiguous features",
+    "fig": "d5",
+    "caption": "DLWP Fig. 5.5 · The shaded region contains examples from both classes.",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Causes of overfitting",
+    "lesson": 3
+  },
+  {
+    "name": "spurious",
+    "title": "Why models overfit (4): Rare features and spurious correlations",
+    "fig": "d6",
+    "caption": "DLWP Fig. 5.6 · Red dashes add zeros. Solid blue adds noise.",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Causes of overfitting",
+    "lesson": 3
+  },
+  {
+    "name": "memorize",
+    "title": "Memorization: Has the model learned to recognize digits?",
+    "fig": "shuffle",
+    "caption": "MNIST thought experiment · Only the training labels are shuffled.",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Memorization",
+    "lesson": 3
+  },
+  {
+    "name": "coverage",
+    "title": "Improving generalization (1): Broader training data coverage",
+    "fig": "d11",
+    "caption": "DLWP Fig. 5.11 · Sparse and dense sampling of the same structure",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Improving generalization",
+    "lesson": 3
+  },
+  {
+    "name": "features",
+    "title": "Improving generalization (2): Curation and feature engineering",
+    "fig": "d17",
+    "caption": "DLWP Fig. 5.17 · Pixels, hand coordinates and angles",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Improving generalization",
+    "extra": true,
+    "lesson": 3
+  },
+  {
+    "name": "regularize",
+    "title": "Improving generalization (3): Weight regularization",
+    "fig": "d20",
+    "caption": "DLWP Fig. 5.20 · Original model in red, L2 regularization in blue",
+    "part": "1.4 Generalization: The Goal of Machine Learning",
+    "sub": "Improving generalization",
+    "lesson": 3
+  },
+  {
+    "name": "sec-1-5",
+    "title": "1.5 Mathematical optimization",
+    "fig": "minimum",
+    "caption": "Parameter values on the horizontal axis, cost on the vertical",
+    "part": "1.5 Mathematical Optimization",
+    "sub": "",
+    "lesson": 3
+  },
+  {
+    "name": "lab",
+    "title": "Which line corresponds to a point in parameter space?",
+    "fig": "surface",
+    "caption": "Synthetic data · Fitted line on the left and MSE surface on the right",
+    "part": "1.5 Mathematical Optimization",
+    "sub": "Regression",
+    "lesson": 3
+  },
+  {
+    "name": "opt-class",
+    "title": "Classification: How does the boundary affect cost?",
+    "fig": "m17",
+    "caption": "MLR Fig. 1.17 · Lower cost on the left and higher cost on the right",
+    "part": "1.5 Mathematical Optimization",
+    "sub": "Classification",
+    "lesson": 3
+  },
+  {
+    "name": "sec-1-6",
+    "title": "1.6 Conclusion",
+    "fig": "cycle",
+    "caption": "Use errors on unseen data to revisit representation and model choice.",
+    "part": "1.6 Conclusion",
+    "sub": "",
+    "lesson": 3
+  }
+]

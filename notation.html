@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notation &amp; terms · 符号与术语</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:30px 34px 45vh;font:17px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#152f44}
+a,.formula{color:#006b5c}a{text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(25px,4vw,38px);line-height:1.25;margin:18px 0 8px}p{margin:6px 0}header small{color:#006954;letter-spacing:1px;font-weight:650}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;position:sticky;top:0;background:white;z-index:1;padding:12px 0;border-bottom:2px solid #143b54}
+nav a{padding:4px 8px;border-radius:4px;font-variant-numeric:tabular-nums;font-weight:600}nav a[aria-current],nav a:hover{background:#006954;color:white}
+input{margin-left:auto;border:1px solid #869da7;border-radius:5px;padding:7px 10px;font:inherit;max-width:100%;width:245px}
+section{scroll-margin-top:108px;margin-top:30px}h2{color:#15354d;line-height:1.35;font-size:21px;margin:0 0 7px}h2 b{color:#007664;margin-right:13px}small{font-size:.85em}
+.ref{font-size:15px;color:#536c7e;margin-bottom:10px}article{border-top:1px solid #d2dee1;display:grid;grid-template-columns:29% 1fr;column-gap:22px;padding:12px 0;break-inside:avoid}strong,span{display:block}article span{color:#45667b;font-size:.94em}article p{margin:0 0 4px}.formula{font-family:Georgia,"Times New Roman",serif;font-weight:bold;margin-top:5px;line-height:1.4;font-size:1.12em}sub,sup{line-height:0}section:target h2 b{border-bottom:2px solid #007664}
+@media(max-width:850px){body{padding:16px 18px 48vh}nav{position:static}section{scroll-margin-top:12px}input{width:100%;margin:6px 0 0}article{grid-template-columns:1fr;gap:8px}.formula{margin:3px 0}article span{font-size:16px}}
+@media print{body{font-size:10pt;padding:0}nav,#miss{display:none}h1{font-size:18pt}h2{font-size:13pt}section{margin-top:14px}section,article{break-inside:avoid}article{grid-template-columns:31% 1fr;padding:6px 0}.ref{font-size:9pt;margin-bottom:4px}section[hidden]{display:block}article[hidden]{display:grid}}
+</style><header><a href="index.html">← 课程首页</a><br><small>机器学习　/　SPRING 2027</small><h1>符号与术语　Notation &amp; terms</h1>
+<p>先辨认样本轴，再核对符号和分母。页码对应各章放映版及 PDF。</p>
+<p lang="en">Check the sample axis, sign and denominator. Page numbers refer to the slides and PDFs.</p></header>
+<nav aria-label="章节 / Chapters"><a href="#c01">01</a><input type="search" placeholder="搜索 / Find a term" aria-label="搜索 / Find a term"></nav>
+<p id="miss" hidden>没有匹配的术语。No matches.</p>
+<section id="c01"><h2><b>01</b>机器学习导论　<small lang="en">Introduction to Machine Learning</small></h2><div class="ref">讲义页 / Pages　12 · 39 · 41</div>
+<article><div><strong>样本 / 特征 / 标签</strong><span lang="en">sample / feature / label</span><div class="formula">xₚ, yₚ</div></div><div><p>p 标识一条观测，xₚ 是输入特征向量，yₚ 是监督目标。</p><span lang="en">Index p identifies an observation. Its input is xₚ and its supervised target is yₚ.</span></div></article>
+<article><div><strong>训练 / 验证 / 测试</strong><span lang="en">training / validation / test</span><div class="formula">fit → select → evaluate</div></div><div><p>训练估计参数，验证选择方案，独立测试评价已选方案。</p><span lang="en">Fit parameters, select the procedure, then evaluate it on independent cases.</span></div></article>
+<article><div><strong>残差 / 预测误差</strong><span lang="en">residual / prediction error</span><div class="formula">e = ŷ − y = −r</div></div><div><p>第 1 章取 r = y − ŷ。后文用 e 对照。真值 5、预测 3 时，r = 2，e = −2。</p><span lang="en">Chapter 1 takes the residual as observed minus fitted. For y = 5 and ŷ = 3, the correction is +2.</span></div></article>
+</section>
+<script>
+const q=document.querySelector('input'),links=[...document.querySelectorAll('nav a')]
+function filter(){
+ let count=0
+ const term=q.value.toLowerCase().trim()
+ for(const s of document.querySelectorAll('section')){
+  const all=s.querySelector('h2').textContent.toLowerCase().includes(term)
+  let found=0
+  for(const row of s.querySelectorAll('article')){
+   row.hidden=!all&&!row.textContent.toLowerCase().includes(term)
+   if(!row.hidden)found++
+  }
+  s.hidden=!found
+  count+=found
+ }
+ document.querySelector('#miss').hidden=!!count
+}
+function active(){
+ q.value='';filter()
+ links.forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+q.oninput=()=>{filter();window.scrollTo(0,0)}
+links.forEach(a=>a.addEventListener('click',()=>{q.value='';filter()}))
+window.addEventListener('hashchange',active);active()
+</script></html>
