@@ -42,6 +42,101 @@ ramp.forEach(([t],i) => held.add(new Option(t.toFixed(3)+' s',i)));
 held.value = '1';
 let degree = 2;
 const degreeButtons = document.querySelectorAll('[data-degree]');
+// The animation follows observations, independently of the fitted polynomial.
+// Smoothly interpolate in squared time to start at rest. Harmonic mean
+// tangents preserve the monotonicity of the measured travel fractions.
+const lastTime = ramp.at(-1)[0];
+const times2 = ramp.map(([t]) => t*t);
+const slopes = ramp.slice(1).map(([,s],i) => (s-ramp[i][1])/(times2[i+1]-times2[i]));
+const tangents = ramp.map((_,i) => {
+  if (!i) return slopes[0];
+  if (i===slopes.length) return slopes.at(-1);
+  return 2/(1/slopes[i-1] + 1/slopes[i]);
+});
+function travel(t) {
+  const end = ramp.findIndex(([time]) => time>=t);
+  if (end<0) return 1;
+  if (!end) return 0;
+  const i = end-1, width = times2[end]-times2[i];
+  const u = (t*t-times2[i])/width;
+  const v = 1-u;
+  return (1+2*u)*v*v*ramp[i][1] + (1+2*v)*u*u*ramp[end][1]
+    + width*u*v*(v*tangents[i]-u*tangents[end]);
+}
+
+const byId = id => document.getElementById(id);
+const trackLength = Math.hypot(480,72);
+const inclineAngle = Math.atan2(72,480)*180/Math.PI;
+const along = s => `translate(${19+480*s} ${34+72*s}) rotate(${inclineAngle})`;
+const slider = byId('time');
+const play = byId('play');
+let seconds = 0, startTime = 0, frame = null;
+let chart;
+const railMarkers = ramp.map(([,s]) => {
+  const mark = document.createElementNS('http://www.w3.org/2000/svg','path');
+  mark.setAttribute('d','M0 -4V5');
+  mark.setAttribute('transform',along(s));
+  byId('markers').append(mark);
+  return mark;
+});
+function showMoment(t) {
+  seconds = Math.min(lastTime,Math.max(0,t));
+  const s = travel(seconds), prediction = chart.predict(seconds);
+  const x = chart.X(seconds), y = chart.Y(s), estimateY = chart.Y(prediction);
+  byId('ball-position').setAttribute('transform',along(s));
+  // No slipping: angle in radians equals distance divided by ball radius.
+  byId('ball-spin').setAttribute('transform',`rotate(${s*trackLength/14*180/Math.PI})`);
+  byId('rolled').setAttribute('d',`M19 34L${19+480*s} ${34+72*s}`);
+  const outside = prediction < -0.0005 || prediction > 1.0005;
+  byId('model-flag').setAttribute('visibility',outside ? 'hidden':'visible');
+  byId('model-flag').setAttribute('transform',along(prediction));
+  byId('range-note').textContent = outside ? (prediction < 0 ? '预测在起点之前' : '预测超出终点') : '';
+  byId('time-guide').setAttribute('d',`M${x} 14V194`);
+  byId('error-bar').setAttribute('d',`M${x} ${y}V${estimateY}`);
+  byId('position-dot').setAttribute('cx',x);
+  byId('position-dot').setAttribute('cy',y);
+  byId('fit-dot').setAttribute('cx',x);
+  byId('fit-dot').setAttribute('cy',estimateY);
+  byId('live-ball').textContent = (100*s).toFixed(1)+'%';
+  byId('live-model').textContent = (100*prediction).toFixed(1)+'%';
+  byId('clock').textContent = seconds.toFixed(3)+' s';
+  slider.value = seconds.toFixed(3);
+  slider.setAttribute('aria-valuetext',seconds.toFixed(3)+' 秒，已滚过全长的 '+(100*s).toFixed(1)+'%');
+}
+function pauseMotion() {
+  if (frame!==null) cancelAnimationFrame(frame);
+  frame = null;
+  play.textContent = seconds>=lastTime ? '▶ 再播' : seconds>0 ? '▶ 继续' : '▶ 播放';
+}
+function advance(now) {
+  showMoment((now-startTime)/1000);
+  if (seconds>=lastTime) pauseMotion();
+  else frame = requestAnimationFrame(advance);
+}
+function playMotion(restart=false) {
+  if (frame!==null) cancelAnimationFrame(frame);
+  if (restart || seconds>=lastTime) showMoment(0);
+  startTime = performance.now()-seconds*1000;
+  play.textContent = 'Ⅱ 暂停';
+  frame = requestAnimationFrame(advance);
+}
+function seek(t) {
+  showMoment(t);
+  pauseMotion();
+}
+play.onclick = () => frame===null ? playMotion() : pauseMotion();
+byId('restart').onclick = () => playMotion(true);
+byId('jump').onclick = () => seek(ramp[Number(held.value)][0]);
+slider.addEventListener('pointerdown',pauseMotion);
+slider.addEventListener('input',() => seek(slider.valueAsNumber));
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) pauseMotion();
+});
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+reduceMotion.addEventListener('change',() => {
+  if (reduceMotion.matches) pauseMotion();
+});
+
 function drawRamp() {
   const k = Number(held.value);
   const {fits,mse} = models[degree-1];
@@ -57,6 +152,11 @@ function drawRamp() {
   const [bottom,top,step] = min < -1 ? [-10,2,2] : min < -.25 ? [-1,1.5,.5] : [-.25,1.25,.25];
   const X = t => 46 + t*27;
   const Y = s => 194 - (s-bottom)*180/(top-bottom);
+  chart = {X,Y,predict};
+  railMarkers.forEach((mark,i) => {
+    mark.setAttribute('stroke',i===k ? '#ffce83':'#e2f0fb');
+    mark.setAttribute('stroke-width',i===k ? 3:1.5);
+  });
   const axes = [];
   for (let s=bottom; s<=top; s+=step) {
     axes.push(`<path d="M46 ${Y(s)}H258" stroke="#b7d1e8" opacity="${s === 0 ? .65 : .2}"/>
@@ -77,14 +177,19 @@ function drawRamp() {
   document.getElementById('actual').textContent = actual.toFixed(3);
   document.getElementById('predicted').textContent = predicted.toFixed(3);
   document.getElementById('mse').textContent = mse.toFixed(6);
+  showMoment(seconds);
   for (const button of degreeButtons) button.setAttribute('aria-pressed',Number(button.dataset.degree)===degree);
 }
-held.addEventListener('change',drawRamp);
+held.addEventListener('change',() => {
+  drawRamp();
+  seek(ramp[Number(held.value)][0]);
+});
 for (const button of degreeButtons) button.onclick=()=>{
   degree = Number(button.dataset.degree);
   drawRamp();
 };
 drawRamp();
+if (!reduceMotion.matches && !document.hidden) playMotion();
 
 const docs = [...document.querySelectorAll('[data-doc]')].map(a=>[a,a.getAttribute('href')]);
 function setLanguage(lang) {
