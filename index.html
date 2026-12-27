@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142942">
+<title>机器学习 · Machine Learning · 2027 春</title>
+<meta name="description" content="机器学习本科课程，2027 年春季学期。按章浏览中英文交互讲义、课堂放映、PDF 和实验 Notebook。">
+<link rel="stylesheet" href="course.css">
+<script src="course.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#modules">跳到课程目录</a>
+<header><div class="wrap">
+<div class="hero">
+<div class="title">
+<div class="byline"><span lang="en">HAIHUA XIE</span><span>清华大学求真书院</span><span>2027 年春季</span></div>
+<h1>机器学习 <span lang="en">Machine Learning</span></h1>
+<p>两条分类线都能分对训练集中的每一张照片。换一批照片，哪条线表现更好？从这个问题出发，学习怎样训练模型、比较预测，并解释模型为什么会出错。</p>
+<div class="facts">本科课程　 /　 16 周　 /　 48 学时　 /　 14 章</div>
+</div>
+<figure aria-label="第 01 章分类实验">
+<svg id="plot" viewBox="0 0 268 205" role="img" aria-label="以鼻子大小和耳尖程度区分猫和狗。圆点为训练样本，菱形为验证样本，白圈标记误判。">
+<defs><pattern id="grid" width="36" height="36" x="48" y="8" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" stroke="#93afc9" opacity=".31" fill="none"/></pattern></defs>
+<path d="M48 8H228V188H48Z" fill="url(#grid)" stroke="#7c99b3" stroke-width=".7"/>
+<text x="138" y="203" text-anchor="middle">鼻子大小</text><text text-anchor="middle" transform="translate(35,98) rotate(-90)">耳尖程度</text>
+<path d="M48 188 L228 8" stroke="#fff" stroke-width="1.8" id="boundary"/><g id="samples"></g>
+</svg>
+<figcaption>
+<div class="demo-label">第 01 章 · 猫狗分类</div>
+<div class="legend"><span>● 猫</span>　<span>● 狗</span></div>
+<p>圆点为训练样本，菱形为验证样本。白圈标出误判。</p>
+<div class="switch" aria-label="选择分类线" role="group"><button aria-pressed="true" data-rule="0">直线 A</button><button aria-pressed="false" data-rule="1">直线 B</button></div>
+<output aria-live="polite" id="score">训练 12/12　验证 5/6</output>
+</figcaption>
+</figure>
+</div>
+<nav aria-label="课程模块">
+<a href="#module-1"><b>Module 1</b>导论</a>
+<a href="#module-2"><b>Module 2</b>优化方法</a>
+<a href="#module-3"><b>Module 3</b>线性模型</a>
+<a href="#module-4"><b>Module 4</b>特征与泛化</a>
+<a href="#module-5"><b>Module 5</b>核、网络与树</a>
+<a href="#week-16"><b>Week 16</b>综合实验</a>
+</nav>
+</div></header>
+<main class="wrap" id="modules">
+<section id="module-1">
+<div class="label">Module 1<small>第 1 周</small></div>
+<div class="body">
+<div class="line"><h2>机器学习导论</h2>
+<div class="switch language" role="group" aria-label="第 01 章资料语言"><button aria-pressed="true" data-lang="en" lang="en">English</button><button data-lang="zh" aria-pressed="false">中文</button></div></div>
+<h3 lang="en"><span>01</span> Introduction to Machine Learning</h3>
+<p>从一次猫狗误判认识样本与标签，区分回归、分类和无监督学习，再用验证误差判断模型能否泛化。</p>
+<div class="resources">
+<a data-doc href="01-introduction/index.html">课堂放映 <span>↗</span></a>
+<a data-doc href="01-introduction/read.html">连续阅读</a>
+<a data-doc href="01-introduction/introduction.pdf" download>PDF ↓</a>
+<a data-doc href="01-introduction/lab.ipynb" download>Notebook ↓</a>
+</div>
+<div class="aux"><a data-doc href="01-introduction/plan.html">课时安排</a><a href="notation.html#c01">符号与术语</a><a data-doc href="01-introduction/sources.html">阅读与图源</a></div>
+<details><summary>本章目录与使用说明</summary>
+<ol class="outline">
+<li><a data-doc href="01-introduction/index.html#sec-1-1">1.1　引言</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-2">1.2　用机器学习区分猫和狗</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-3">1.3　机器学习问题的基本分类</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-4">1.4　泛化</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-5">1.5　数学优化</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-6">1.6　本章小结</a></li>
+</ol>
+<p>双语讲义各 41 页。方向键沿 36 页主讲内容翻页，按 M 选页，按 C 查看全部页面。手机上建议使用连续阅读。实验文件可下载到本地，用 Jupyter、NumPy 和 Matplotlib 运行。</p>
+<p>课前阅读　<em>Machine Learning Refined</em> 第 2 版，第 1 章，第 1–18 页。</p>
+</details>
+<noscript><p>中文对照　<a href="01-introduction/zh/index.html">放映</a>　<a href="01-introduction/zh/read.html">阅读</a>　<a href="01-introduction/zh/introduction.pdf">PDF</a>　<a href="01-introduction/zh/lab.ipynb" download>Notebook</a></p></noscript>
+</div></section>
+<section id="module-2"><div class="label">Module 2<small>第 2–4 周</small></div>
+<div class="body"><h2>优化方法</h2><p>怎样找到让损失更小的参数？比较只看函数值、利用梯度和利用曲率的三种方法。</p><ul class="chapters">
+<li><span class="no">02</span><div><strong>零阶优化方法</strong><span lang="en">Zero-Order Optimization Techniques</span></div><small>第 2 周</small></li>
+<li><span class="no">03</span><div><strong>一阶优化方法</strong><span lang="en">First-Order Optimization Techniques</span></div><small>第 3 周</small></li>
+<li><span class="no">04</span><div><strong>二阶优化方法</strong><span lang="en">Second-Order Optimization Techniques</span></div><small>第 4 周</small></li>
+</ul></div></section>
+<section id="module-3"><div class="label">Module 3<small>第 5–8 周</small></div>
+<div class="body"><h2>线性模型</h2><p>从预测连续数值到划分类别，再看没有标签时怎样找出数据中的结构。</p><ul class="chapters">
+<li><span class="no">05</span><div><strong>线性回归</strong><span lang="en">Linear Regression</span></div><small>第 5 周</small></li>
+<li><span class="no">06</span><div><strong>线性二分类</strong><span lang="en">Linear Two-Class Classification</span></div><small>第 6 周</small></li>
+<li><span class="no">07</span><div><strong>线性多分类</strong><span lang="en">Linear Multi-Class Classification</span></div><small>第 7 周</small></li>
+<li><span class="no">08</span><div><strong>线性无监督学习</strong><span lang="en">Linear Unsupervised Learning</span></div><small>第 8 周</small></li>
+</ul></div></section>
+<section id="module-4"><div class="label">Module 4<small>第 9–12 周</small></div>
+<div class="body"><h2>特征与泛化</h2><p>改变输入的表示方式，观察决策边界和验证误差如何变化。第 11 章分两周讲授。</p><ul class="chapters">
+<li><span class="no">09</span><div><strong>特征工程与特征选择</strong><span lang="en">Feature Engineering and Selection</span></div><small>第 9 周</small></li>
+<li><span class="no">10</span><div><strong>非线性特征工程原理</strong><span lang="en">Principles of Nonlinear Feature Engineering</span></div><small>第 10 周</small></li>
+<li><span class="no">11</span><div><strong>特征学习原理</strong><span lang="en">Principles of Feature Learning</span></div><small>第 11–12 周</small></li>
+</ul></div></section>
+<section id="module-5"><div class="label">Module 5<small>第 13–15 周</small></div>
+<div class="body"><h2>核、网络与树</h2><p>比较三种刻画非线性关系的方法，检查它们各自在哪些样本上出错。</p><ul class="chapters">
+<li><span class="no">12</span><div><strong>核方法</strong><span lang="en">Kernel Methods</span></div><small>第 13 周</small></li>
+<li><span class="no">13</span><div><strong>全连接神经网络</strong><span lang="en">Fully Connected Neural Networks</span></div><small>第 14 周</small></li>
+<li><span class="no">14</span><div><strong>树模型</strong><span lang="en">Tree-Based Learners</span></div><small>第 15 周</small></li>
+</ul></div></section>
+<section id="week-16"><div class="label">Week 16<small>第 16 周</small></div><div class="body"><h2>综合实验</h2>
+<p>在相同的数据划分和调参预算下比较模型。用独立测试集检验预测，挑选一个失败样本，说明下一步怎样验证自己的解释。</p></div></section>
+</main>
+<footer class="wrap"><span>机器学习　·　2027 年春季学期</span><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
