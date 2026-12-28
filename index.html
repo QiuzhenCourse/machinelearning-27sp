@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#142942">
 <title data-zh="机器学习 · 2027 年春季学期">Machine Learning · Spring 2027</title>
 <meta name="description" content="Undergraduate machine learning at USTB, Spring 2027. Browse the syllabus, interactive slides, readings, PDFs and notebooks." data-zh-content="USTB 机器学习本科课程，2027 年春季学期。按章浏览课程大纲、交互讲义、课堂放映、PDF 和实验笔记本。">
-<link rel="stylesheet" href="course.css?v=language-nav2">
-<script src="course.js?v=languages1" defer></script>
+<link rel="stylesheet" href="course.css?v=chapters1">
+<script src="course.js?v=chapters1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#modules" data-zh="跳到课程目录">Skip to course modules</a>
@@ -79,7 +79,7 @@
 <section id="module-1">
 <div class="label"><span data-zh="模块 1">Module 1</span><small data-zh="第 1 周">Week 1</small></div>
 <div class="body">
-<div class="chapter-id" data-zh="第 01 章">Chapter 01</div>
+<div class="chapter-id"><span data-zh="第 01 章">Chapter 01</span><a class="textbook" href="https://www.mlrefined.com/chapters/introduction" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 1, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 1 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></div>
 <h2 data-zh="机器学习导论">Introduction to Machine Learning</h2>
 <p data-zh="从预测任务认识样本、特征与标签，区分回归、分类和无监督学习，再用验证误差判断模型能否泛化。">Identify samples, features and labels in a prediction task. Distinguish regression, classification and unsupervised learning, then use validation error to assess generalization.</p>
 <div class="resources">
@@ -88,7 +88,6 @@
 <a data-doc href="01-introduction/introduction.pdf" download data-zh="讲义 PDF ↓">PDF ↓</a>
 <a data-doc href="01-introduction/lab.ipynb" download data-zh="实验笔记本 ↓">Notebook ↓</a>
 </div>
-<div class="aux"><a data-doc href="01-introduction/plan.html" data-zh="课时安排">Lesson plan</a><a id="glossary" href="notation.html?lang=en#c01" data-zh="符号与术语">Notation and terms</a><a data-doc href="01-introduction/sources.html" data-zh="阅读与图源">Reading and figure credits</a></div>
 <details><summary data-zh="本章目录与使用说明">Chapter outline and study guide</summary>
 <ol class="outline">
 <li><a data-doc href="01-introduction/index.html#sec-1-1" data-zh="1.1　引言">1.1　Introduction</a></li>
@@ -109,9 +108,9 @@
 <h2 data-zh="优化方法">Optimization Methods</h2>
 <p data-zh="怎样找到让损失更小的参数？比较只看函数值、利用梯度和利用曲率的三种方法。">How can we reduce a model’s loss? Compare methods that use function values alone with those that use gradients or curvature.</p>
 <ul class="chapters">
-<li><span class="no">02</span><strong data-zh="零阶优化方法">Zero-Order Optimization Techniques</strong><small data-zh="第 2 周">Week 2</small></li>
-<li><span class="no">03</span><strong data-zh="一阶优化方法">First-Order Optimization Techniques</strong><small data-zh="第 3 周">Week 3</small></li>
-<li><span class="no">04</span><strong data-zh="二阶优化方法">Second-Order Optimization Techniques</strong><small data-zh="第 4 周">Week 4</small></li>
+<li><span class="no">02</span><strong data-zh="零阶优化方法">Zero-Order Optimization Techniques</strong><small data-zh="第 2 周">Week 2</small><a class="textbook" href="https://www.mlrefined.com/chapters/zero-order-optimization-techniques" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 2, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 2 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">03</span><strong data-zh="一阶优化方法">First-Order Optimization Techniques</strong><small data-zh="第 3 周">Week 3</small><a class="textbook" href="https://www.mlrefined.com/chapters/first-order-optimization-techniques" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 3, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 3 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">04</span><strong data-zh="二阶优化方法">Second-Order Optimization Techniques</strong><small data-zh="第 4 周">Week 4</small><a class="textbook" href="https://www.mlrefined.com/chapters/second-order-optimization-techniques" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 4, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 4 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
 </ul>
 </div>
 </section>
@@ -121,10 +120,10 @@
 <h2 data-zh="线性模型">Linear Models</h2>
 <p data-zh="从预测连续数值到划分类别，再看没有标签时怎样找出数据中的结构。">Predict continuous values, classify observations, and discover structure in unlabeled data.</p>
 <ul class="chapters">
-<li><span class="no">05</span><strong data-zh="线性回归">Linear Regression</strong><small data-zh="第 5 周">Week 5</small></li>
-<li><span class="no">06</span><strong data-zh="线性二分类">Linear Two-Class Classification</strong><small data-zh="第 6 周">Week 6</small></li>
-<li><span class="no">07</span><strong data-zh="线性多分类">Linear Multi-Class Classification</strong><small data-zh="第 7 周">Week 7</small></li>
-<li><span class="no">08</span><strong data-zh="线性无监督学习">Linear Unsupervised Learning</strong><small data-zh="第 8 周">Week 8</small></li>
+<li><span class="no">05</span><strong data-zh="线性回归">Linear Regression</strong><small data-zh="第 5 周">Week 5</small><a class="textbook" href="https://www.mlrefined.com/chapters/linear-regression" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 5, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 5 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">06</span><strong data-zh="线性二分类">Linear Two-Class Classification</strong><small data-zh="第 6 周">Week 6</small><a class="textbook" href="https://www.mlrefined.com/chapters/two-class-classification" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 6, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 6 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">07</span><strong data-zh="线性多分类">Linear Multi-Class Classification</strong><small data-zh="第 7 周">Week 7</small><a class="textbook" href="https://www.mlrefined.com/chapters/linear-multi-class-classification" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 7, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 7 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">08</span><strong data-zh="线性无监督学习">Linear Unsupervised Learning</strong><small data-zh="第 8 周">Week 8</small><a class="textbook" href="https://www.mlrefined.com/chapters/linear-unsupervised-learning" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 8, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 8 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
 </ul>
 </div>
 </section>
@@ -134,9 +133,9 @@
 <h2 data-zh="特征与泛化">Features and Generalization</h2>
 <p data-zh="改变输入的表示方式，观察决策边界和验证误差如何变化。第 11 章分两周讲授。">Change how the model represents its inputs and watch what happens to decision boundaries and validation error. Chapter 11 spans two weeks.</p>
 <ul class="chapters">
-<li><span class="no">09</span><strong data-zh="特征工程与特征选择">Feature Engineering and Selection</strong><small data-zh="第 9 周">Week 9</small></li>
-<li><span class="no">10</span><strong data-zh="非线性特征工程原理">Principles of Nonlinear Feature Engineering</strong><small data-zh="第 10 周">Week 10</small></li>
-<li><span class="no">11</span><strong data-zh="特征学习原理">Principles of Feature Learning</strong><small data-zh="第 11–12 周">Weeks 11–12</small></li>
+<li><span class="no">09</span><strong data-zh="特征工程与特征选择">Feature Engineering and Selection</strong><small data-zh="第 9 周">Week 9</small><a class="textbook" href="https://www.mlrefined.com/chapters/feature-engineering-and-selection" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 9, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 9 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">10</span><strong data-zh="非线性特征工程原理">Principles of Nonlinear Feature Engineering</strong><small data-zh="第 10 周">Week 10</small><a class="textbook" href="https://www.mlrefined.com/chapters/principles-of-nonlinear-feature-engineering" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 10, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 10 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">11</span><strong data-zh="特征学习原理">Principles of Feature Learning</strong><small data-zh="第 11–12 周">Weeks 11–12</small><a class="textbook" href="https://www.mlrefined.com/chapters/principles-of-feature-learning" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 11, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 11 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
 </ul>
 </div>
 </section>
@@ -146,9 +145,9 @@
 <h2 data-zh="核、网络与树">Kernels, Neural Networks and Trees</h2>
 <p data-zh="比较三种刻画非线性关系的方法，检查它们各自在哪些样本上出错。">Compare three ways to model nonlinear relationships and examine the cases each model gets wrong.</p>
 <ul class="chapters">
-<li><span class="no">12</span><strong data-zh="核方法">Kernel Methods</strong><small data-zh="第 13 周">Week 13</small></li>
-<li><span class="no">13</span><strong data-zh="全连接神经网络">Fully Connected Neural Networks</strong><small data-zh="第 14 周">Week 14</small></li>
-<li><span class="no">14</span><strong data-zh="树模型">Tree-Based Learners</strong><small data-zh="第 15 周">Week 15</small></li>
+<li><span class="no">12</span><strong data-zh="核方法">Kernel Methods</strong><small data-zh="第 13 周">Week 13</small><a class="textbook" href="https://www.mlrefined.com/chapters/kernel-methods" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 12, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 12 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">13</span><strong data-zh="全连接神经网络">Fully Connected Neural Networks</strong><small data-zh="第 14 周">Week 14</small><a class="textbook" href="https://www.mlrefined.com/chapters/fully-connected-neural-networks" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 13, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 13 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
+<li><span class="no">14</span><strong data-zh="树模型">Tree-Based Learners</strong><small data-zh="第 15 周">Week 15</small><a class="textbook" href="https://www.mlrefined.com/chapters/tree-based-learners" target="_blank" rel="noopener" hreflang="en" aria-label="Textbook chapter 14, Machine Learning Refined (opens in a new tab)" data-zh-aria="教材第 14 章（英文，在新标签页打开）" data-zh="教材章节 ↗">Textbook ↗</a></li>
 </ul>
 </div>
 </section>

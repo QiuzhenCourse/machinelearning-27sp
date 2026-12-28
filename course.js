@@ -110,7 +110,6 @@ function setLanguage(lang) {
     a.hreflang = document.documentElement.lang;
     if (a.hasAttribute('download')) a.download='01-introduction-'+lang+'.'+path.split('.').pop();
   }
-  document.getElementById('glossary').href = 'notation.html?lang='+lang+'#c01';
   for (const button of langButtons) button.setAttribute('aria-pressed',button.dataset.lang===lang);
   try { localStorage.setItem(languageKey,lang); } catch {}
 }
