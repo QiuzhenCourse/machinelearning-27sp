@@ -86,14 +86,43 @@ for (const button of degreeButtons) button.onclick=()=>{
 };
 drawRamp();
 
-const docs = [...document.querySelectorAll('[data-doc]')].map(a=>[a,a.getAttribute('href')]);
-function setLanguage(lang) {
-  for(const [a,path] of docs) {
-    a.href = lang==='zh' ? path.replace('01-introduction/','01-introduction/zh/') : path;
-    a.hreflang = lang === 'zh' ? 'zh-CN' : 'en';
-    if(a.hasAttribute('download')) a.download='01-introduction-'+lang+'.'+path.split('.').pop();
+// Keep the same graph, selection, focus and expanded outline on language changes.
+const translations = [];
+for (const [key,attr] of [['zh',null], ['zh-aria','aria-label'], ['zh-title','title'], ['zh-content','content']]) {
+  for (const el of document.querySelectorAll('[data-'+key+']')) {
+    const zh = el.getAttribute('data-'+key);
+    const en = attr ? el.getAttribute(attr) : el.textContent;
+    translations.push(lang => {
+      const text = lang==='zh' ? zh : en;
+      if (attr) el.setAttribute(attr,text);
+      else el.textContent = text;
+    });
   }
-  for(const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed',button.dataset.lang===lang);
 }
-for(const button of document.querySelectorAll('[data-lang]')) button.onclick=()=>setLanguage(button.dataset.lang);
-setLanguage('en');
+const docs = [...document.querySelectorAll('[data-doc]')].map(a=>[a,a.getAttribute('href')]);
+const langButtons = document.querySelectorAll('[data-lang]');
+const languageKey = 'machinelearning-27sp.language';
+function setLanguage(lang) {
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+  for (const translate of translations) translate(lang);
+  for (const [a,path] of docs) {
+    a.href = lang==='zh' ? path.replace('01-introduction/','01-introduction/zh/') : path;
+    a.hreflang = document.documentElement.lang;
+    if (a.hasAttribute('download')) a.download='01-introduction-'+lang+'.'+path.split('.').pop();
+  }
+  document.getElementById('glossary').href = 'notation.html?lang='+lang+'#c01';
+  for (const button of langButtons) button.setAttribute('aria-pressed',button.dataset.lang===lang);
+  try { localStorage.setItem(languageKey,lang); } catch {}
+}
+for (const button of langButtons) button.onclick=()=>{
+  const lang = button.dataset.lang;
+  setLanguage(lang);
+  const url = new URL(location.href);
+  url.searchParams.set('lang',lang);
+  try { history.replaceState(null,'',url); } catch {}
+};
+let language = new URLSearchParams(location.search).get('lang');
+if (!['en','zh'].includes(language)) {
+  try { language=localStorage.getItem(languageKey); } catch {}
+}
+setLanguage(language==='zh' ? 'zh' : 'en');

@@ -18,11 +18,39 @@ section{scroll-margin-top:108px;margin-top:30px}h2{color:#15354d;line-height:1.3
 <p id="miss" hidden>没有匹配的术语。No matches.</p>
 <section id="c01"><h2><b>01</b>机器学习导论　<small lang="en">Introduction to Machine Learning</small></h2><div class="ref">讲义页 / Pages　12 · 39 · 41</div>
 <article><div><strong>样本 / 特征 / 标签</strong><span lang="en">sample / feature / label</span><div class="formula">xₚ, yₚ</div></div><div><p>p 标识一条观测，xₚ 是输入特征向量，yₚ 是监督目标。</p><span lang="en">Index p identifies an observation. Its input is xₚ and its supervised target is yₚ.</span></div></article>
-<article><div><strong>训练 / 验证 / 测试</strong><span lang="en">training / validation / test</span><div class="formula">fit → select → evaluate</div></div><div><p>训练估计参数，验证选择方案，独立测试评价已选方案。</p><span lang="en">Fit parameters, select the procedure, then evaluate it on independent cases.</span></div></article>
+<article><div><strong>训练 / 验证 / 测试</strong><span lang="en">training / validation / test</span><div class="formula" data-zh="拟合 → 选择 → 评价">fit → select → evaluate</div></div><div><p>训练估计参数，验证选择方案，独立测试评价已选方案。</p><span lang="en">Fit parameters, select the procedure, then evaluate it on independent cases.</span></div></article>
 <article><div><strong>残差 / 预测误差</strong><span lang="en">residual / prediction error</span><div class="formula">e = ŷ − y = −r</div></div><div><p>第 1 章取 r = y − ŷ。后文用 e 对照。真值 5、预测 3 时，r = 2，e = −2。</p><span lang="en">Chapter 1 takes the residual as observed minus fitted. For y = 5 and ŷ = 3, the correction is +2.</span></div></article>
 </section>
 <script>
 const q=document.querySelector('input'),links=[...document.querySelectorAll('nav a')]
+// Links from lectures without a language parameter keep the bilingual reference.
+const lang=new URLSearchParams(location.search).get('lang')
+if(lang==='en'||lang==='zh'){
+ const en=lang==='en'
+ const home=document.querySelector('header a')
+ document.documentElement.lang=en?'en':'zh-CN'
+ document.title=document.querySelector('h1').textContent=en?'Notation and terms':'符号与术语'
+ home.href='index.html?lang='+lang+'#module-1'
+ home.textContent=en?'← Course home':'← 课程首页'
+ document.querySelector('header small').textContent=en?'Machine Learning · Spring 2027':'机器学习 · 2027 年春季'
+ document.querySelector(en?'header p:not([lang])':'header p[lang=en]').remove()
+ document.querySelector('nav').setAttribute('aria-label',en?'Chapters':'章节')
+ q.placeholder=en?'Find a term':'搜索术语'
+ q.setAttribute('aria-label',q.placeholder)
+ document.querySelector('#miss').textContent=en?'No matching terms.':'没有匹配的术语。'
+ for(const heading of document.querySelectorAll('section h2')){
+  const title=en?heading.querySelector('small').textContent:heading.querySelector('b').nextSibling.textContent.trim()
+  heading.replaceChildren(heading.querySelector('b'),title)
+ }
+ for(const ref of document.querySelectorAll('.ref')){
+  ref.textContent=ref.textContent.replace('讲义页 / Pages',en?'Pages':'讲义页')
+ }
+ for(const translation of document.querySelectorAll('article span[lang=en]')){
+  if(en)translation.previousElementSibling.textContent=translation.textContent
+  translation.remove()
+ }
+ if(!en)for(const formula of document.querySelectorAll('[data-zh]'))formula.textContent=formula.dataset.zh
+}
 function filter(){
  let count=0
  const term=q.value.toLowerCase().trim()

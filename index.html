@@ -1,125 +1,157 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#142942">
-<title>机器学习 · Machine Learning · 2027 春</title>
-<meta name="description" content="机器学习本科课程，2027 年春季学期。按章浏览中英文交互讲义、课堂放映、PDF 和实验 Notebook。">
-<link rel="stylesheet" href="course.css?v=ramp1">
-<script src="course.js?v=ramp1" defer></script>
+<title data-zh="机器学习 · 2027 年春季学期">Machine Learning · Spring 2027</title>
+<meta name="description" content="Undergraduate machine learning at USTB, Spring 2027. Browse the syllabus, interactive slides, readings, PDFs and notebooks." data-zh-content="USTB 机器学习本科课程，2027 年春季学期。按章浏览课程大纲、交互讲义、课堂放映、PDF 和实验笔记本。">
+<link rel="stylesheet" href="course.css?v=languages1">
+<script src="course.js?v=languages1" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#modules">跳到课程目录</a>
+<a class="skip" href="#modules" data-zh="跳到课程目录">Skip to course modules</a>
 <header><div class="wrap">
+<div class="topbar">
+<div class="byline"><span data-zh="谢海华">HAIHUA XIE</span><span>USTB</span><span data-zh="2027 年春季">Spring 2027</span></div>
+<div class="switch language" role="group" aria-label="Page language" data-zh-aria="页面语言">
+<button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
+<button type="button" aria-pressed="false" data-lang="zh" lang="zh-CN">中文</button>
+</div>
+</div>
 <div class="hero">
 <div class="title">
-<div class="byline"><span lang="en">HAIHUA XIE</span><span>USTB</span><span>2027 年春季</span></div>
-<h1>机器学习 <span lang="en">Machine Learning</span></h1>
-<p>小球沿斜面滚下，路程随时间怎样变化？从六个观测点中留出一个，用其余五个拟合曲线。四次多项式能穿过这五个点，它对留出点的预测会比二次曲线更准吗？</p>
-<div class="facts">本科课程　 /　 16 周　 /　 48 学时　 /　 14 章</div>
+<h1 data-zh="机器学习">Machine Learning</h1>
+<p data-zh="小球沿斜面滚下，路程随时间怎样变化？从六个观测点中留出一个，用其余五个点拟合曲线。四次多项式能穿过这五个点，它对留出点的预测会比二次曲线更准吗？">How far does a ball roll down a ramp over time? Hold out one of six observations and fit a curve to the other five. A quartic passes through all five points. Can it predict the missing point better than a quadratic?</p>
+<div class="facts"><span data-zh="本科课程">Undergraduate</span><span data-zh="16 周">16 weeks</span><span data-zh="48 学时">48 class periods</span><span data-zh="14 章">14 chapters</span></div>
 </div>
-<figure aria-label="第 10、11 章 · 伽利略斜面实验">
+<figure aria-label="Chapters 10 and 11 · Galileo’s ramp experiment" data-zh-aria="第 10、11 章 · 伽利略斜面实验">
 <svg id="plot" viewBox="0 0 268 232" role="img" aria-labelledby="chart-title chart-desc">
-<title id="chart-title">伽利略斜面实验的多项式拟合</title>
-<desc id="chart-desc">横轴为时间，纵轴为路程占斜面全长的比例。白线用五个训练点拟合，金色虚线标出留出点的预测误差。</desc>
+<title id="chart-title" data-zh="伽利略斜面实验的多项式拟合">Polynomial fits to Galileo’s ramp data</title>
+<desc id="chart-desc" data-zh="横轴为时间，纵轴为路程占斜面全长的比例。白线由五个训练点拟合，金色虚线标出留出点的预测误差。">Distance as a fraction of ramp length versus time. The white curve fits five training points. The dashed gold line shows the prediction error at the held-out point.</desc>
 <g id="axes"></g>
 <path id="fit" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
 <g id="samples"></g>
-<text x="152" y="228" text-anchor="middle">时间 (s)</text>
-<text transform="translate(11,100) rotate(-90)" text-anchor="middle">路程 / 全长</text>
+<text x="152" y="228" text-anchor="middle" data-zh="时间（秒）">Time (s)</text>
+<text transform="translate(11,100) rotate(-90)" text-anchor="middle" data-zh="路程 / 全长">Distance / ramp length</text>
 </svg>
 <figcaption>
-<div class="demo-label">伽利略斜面实验</div>
-<div class="legend"><span>● 训练点</span> <span>◆ 留出点</span> <span>○ 预测</span></div>
-<div class="degree-label">多项式次数</div>
-<div class="switch degree" role="group" aria-label="多项式次数">
+<div class="demo-label" data-zh="伽利略斜面实验">Galileo’s ramp experiment</div>
+<div class="legend"><span data-zh="● 训练点">● Train</span> <span data-zh="◆ 留出点">◆ Held out</span> <span data-zh="○ 预测">○ Prediction</span></div>
+<div class="degree-label" data-zh="多项式次数">Polynomial degree</div>
+<div class="switch degree" role="group" aria-label="Polynomial degree" data-zh-aria="多项式次数">
 <button type="button" data-degree="1" aria-pressed="false">1</button>
 <button type="button" data-degree="2" aria-pressed="true">2</button>
 <button type="button" data-degree="3" aria-pressed="false">3</button>
 <button type="button" data-degree="4" aria-pressed="false">4</button>
 </div>
-<label for="held">留出点<select id="held" aria-label="留出点的观测时间"></select></label>
+<label for="held"><span data-zh="留出点">Held out</span><select id="held" aria-label="Time of held-out observation" data-zh-aria="留出点的观测时间"></select></label>
 <output id="score" for="held" aria-live="polite">
-<span>实测 <b id="actual"></b>　预测 <b id="predicted"></b></span>
-<span title="六个观测点轮流留出，每次用其余五点重新拟合。六次预测误差的平方取平均。">留一均方误差 <strong id="mse"></strong></span>
+<span><span data-zh="实测">Observed</span><b id="actual"></b></span>
+<span><span data-zh="预测">Predicted</span><b id="predicted"></b></span>
+<span title="Hold out each point in turn, fit the other five, then average the six squared prediction errors." data-zh-title="六个观测点轮流留出，每次用其余五点重新拟合。六次预测误差的平方取平均。"><span data-zh="留一均方误差">Leave-one-out MSE</span><strong id="mse"></strong></span>
 </output>
 </figcaption>
 </figure>
 </div>
-<nav aria-label="课程模块">
-<a href="#module-0"><b>Module 0</b>课程介绍</a>
-<a href="#module-1"><b>Module 1</b>导论</a>
-<a href="#module-2"><b>Module 2</b>优化方法</a>
-<a href="#module-3"><b>Module 3</b>线性模型</a>
-<a href="#module-4"><b>Module 4</b>特征与泛化</a>
-<a href="#module-5"><b>Module 5</b>核、网络与树</a>
+<nav aria-label="Course modules" data-zh-aria="课程模块">
+<a href="#module-0"><b data-zh="模块 0">Module 0</b><span data-zh="课程介绍">Course overview</span></a>
+<a href="#module-1"><b data-zh="模块 1">Module 1</b><span data-zh="导论">Introduction</span></a>
+<a href="#module-2"><b data-zh="模块 2">Module 2</b><span data-zh="优化方法">Optimization</span></a>
+<a href="#module-3"><b data-zh="模块 3">Module 3</b><span data-zh="线性模型">Linear models</span></a>
+<a href="#module-4"><b data-zh="模块 4">Module 4</b><span data-zh="特征与泛化">Generalization</span></a>
+<a href="#module-5"><b data-zh="模块 5">Module 5</b><span data-zh="核、网络与树">Kernels, nets and trees</span></a>
 </nav>
 </div></header>
 <main class="wrap" id="modules">
 <section id="module-0">
-<div class="label">Module 0<small lang="en">Course Overview</small></div>
-<div class="body"><h2>课程介绍</h2>
-<p>这门课从三个问题展开。如何把实际问题写成数学模型？怎样用数据确定模型参数？如何判断模型在新数据上是否可靠？我们将从优化和线性模型学起，逐步探索特征学习、核方法、神经网络与树模型。</p>
-<dl class="overview">
-<div><dt>先修知识</dt><dd>线性代数、微积分、概率统计与 Python 编程</dd></div>
-<div><dt>主要教材</dt><dd><em lang="en">Machine Learning Refined</em>，第 2 版，第 1–14 章</dd></div>
-<div><dt>学习方式</dt><dd>课堂推导与交互演示，课后用 Jupyter Notebook 复现实验。讲义提供英文版和中文对照版。</dd></div>
-</dl>
-</div></section>
-<section id="module-1">
-<div class="label">Module 1<small>第 1 周</small></div>
+<div class="label"><span data-zh="模块 0">Module 0</span></div>
 <div class="body">
-<div class="line"><h2>机器学习导论</h2>
-<div class="switch language" role="group" aria-label="第 01 章资料语言"><button aria-pressed="true" data-lang="en" lang="en">English</button><button data-lang="zh" aria-pressed="false">中文</button></div></div>
-<h3 lang="en"><span>01</span> Introduction to Machine Learning</h3>
-<p>从预测任务认识样本、特征与标签，区分回归、分类和无监督学习，再用验证误差判断模型能否泛化。</p>
-<div class="resources">
-<a data-doc href="01-introduction/index.html">课堂放映 <span>↗</span></a>
-<a data-doc href="01-introduction/read.html">连续阅读</a>
-<a data-doc href="01-introduction/introduction.pdf" download>PDF ↓</a>
-<a data-doc href="01-introduction/lab.ipynb" download>Notebook ↓</a>
+<h2 data-zh="课程介绍">Course Overview</h2>
+<p data-zh="这门课从三个问题展开。如何把实际问题写成数学模型？怎样用数据确定模型参数？如何判断模型在新数据上是否可靠？我们将从优化和线性模型学起，逐步探索特征学习、核方法、神经网络与树模型。">How do we turn a real problem into a mathematical model? How do we estimate its parameters from data? How can we tell whether it will work on new observations? We start with optimization and linear models, then explore feature learning, kernels, neural networks and trees.</p>
+<dl class="overview">
+<div><dt data-zh="先修知识">Prerequisites</dt><dd data-zh="线性代数、微积分、概率统计与 Python 编程">Linear algebra, calculus, probability, statistics and Python programming</dd></div>
+<div><dt data-zh="主要教材">Textbook</dt><dd><em lang="en">Machine Learning Refined</em><span data-zh="，第 2 版，第 1–14 章">, 2nd edition, Chapters 1–14</span></dd></div>
+<div><dt data-zh="学习方式">Course format</dt><dd data-zh="课堂推导与交互演示，课后用 Jupyter Notebook 复现实验。可切换中英文讲义。">Work through derivations and interactive demos in class. Reproduce the experiments in Jupyter notebooks after class. Materials are available in English and Chinese.</dd></div>
+</dl>
 </div>
-<div class="aux"><a data-doc href="01-introduction/plan.html">课时安排</a><a href="notation.html#c01">符号与术语</a><a data-doc href="01-introduction/sources.html">阅读与图源</a></div>
-<details><summary>本章目录与使用说明</summary>
+</section>
+<section id="module-1">
+<div class="label"><span data-zh="模块 1">Module 1</span><small data-zh="第 1 周">Week 1</small></div>
+<div class="body">
+<div class="chapter-id" data-zh="第 01 章">Chapter 01</div>
+<h2 data-zh="机器学习导论">Introduction to Machine Learning</h2>
+<p data-zh="从预测任务认识样本、特征与标签，区分回归、分类和无监督学习，再用验证误差判断模型能否泛化。">Identify samples, features and labels in a prediction task. Distinguish regression, classification and unsupervised learning, then use validation error to assess generalization.</p>
+<div class="resources">
+<a data-doc href="01-introduction/index.html" data-zh="课堂放映 ↗">Present ↗</a>
+<a data-doc href="01-introduction/read.html" data-zh="连续阅读">Read</a>
+<a data-doc href="01-introduction/introduction.pdf" download data-zh="讲义 PDF ↓">PDF ↓</a>
+<a data-doc href="01-introduction/lab.ipynb" download data-zh="实验笔记本 ↓">Notebook ↓</a>
+</div>
+<div class="aux"><a data-doc href="01-introduction/plan.html" data-zh="课时安排">Lesson plan</a><a id="glossary" href="notation.html?lang=en#c01" data-zh="符号与术语">Notation and terms</a><a data-doc href="01-introduction/sources.html" data-zh="阅读与图源">Reading and figure credits</a></div>
+<details><summary data-zh="本章目录与使用说明">Chapter outline and study guide</summary>
 <ol class="outline">
-<li><a data-doc href="01-introduction/index.html#sec-1-1">1.1　引言</a></li>
-<li><a data-doc href="01-introduction/index.html#sec-1-2">1.2　从图像特征到分类预测</a></li>
-<li><a data-doc href="01-introduction/index.html#sec-1-3">1.3　机器学习问题的基本分类</a></li>
-<li><a data-doc href="01-introduction/index.html#sec-1-4">1.4　泛化</a></li>
-<li><a data-doc href="01-introduction/index.html#sec-1-5">1.5　数学优化</a></li>
-<li><a data-doc href="01-introduction/index.html#sec-1-6">1.6　本章小结</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-1" data-zh="1.1　引言">1.1　Introduction</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-2" data-zh="1.2　从图像特征到分类预测">1.2　Image features and classification</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-3" data-zh="1.3　机器学习问题的基本分类">1.3　Types of learning problems</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-4" data-zh="1.4　泛化">1.4　Generalization</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-5" data-zh="1.5　数学优化">1.5　Mathematical optimization</a></li>
+<li><a data-doc href="01-introduction/index.html#sec-1-6" data-zh="1.6　本章小结">1.6　Summary</a></li>
 </ol>
-<p>双语讲义各 41 页。方向键沿 36 页主讲内容翻页，按 M 选页，按 C 查看全部页面。手机上建议使用连续阅读。实验文件可下载到本地，用 Jupyter、NumPy 和 Matplotlib 运行。</p>
-<p>课前阅读　<em>Machine Learning Refined</em> 第 2 版，第 1 章，第 1–18 页。</p>
+<p data-zh="每个语言版本各有 41 页。方向键沿 36 页主讲内容翻页，按 M 选页，按 C 查看全部页面。手机上建议使用连续阅读。实验文件可下载到本地，用 Jupyter、NumPy 和 Matplotlib 运行。">Each edition has 41 slides. Use the arrow keys to follow the 36 core slides, M to choose a slide and C to include the optional slides. On a phone, choose Read. Run the downloaded notebook locally with Jupyter, NumPy and Matplotlib.</p>
+<p><span data-zh="课前阅读　">Before class, read </span><em lang="en">Machine Learning Refined</em><span data-zh="第 2 版，第 1 章，第 1–18 页。">, 2nd edition, Chapter 1, pp. 1–18.</span></p>
 </details>
-<noscript><p>中文对照　<a href="01-introduction/zh/index.html">放映</a>　<a href="01-introduction/zh/read.html">阅读</a>　<a href="01-introduction/zh/introduction.pdf">PDF</a>　<a href="01-introduction/zh/lab.ipynb" download>Notebook</a></p></noscript>
-</div></section>
-<section id="module-2"><div class="label">Module 2<small>第 2–4 周</small></div>
-<div class="body"><h2>优化方法</h2><p>怎样找到让损失更小的参数？比较只看函数值、利用梯度和利用曲率的三种方法。</p><ul class="chapters">
-<li><span class="no">02</span><div><strong>零阶优化方法</strong><span lang="en">Zero-Order Optimization Techniques</span></div><small>第 2 周</small></li>
-<li><span class="no">03</span><div><strong>一阶优化方法</strong><span lang="en">First-Order Optimization Techniques</span></div><small>第 3 周</small></li>
-<li><span class="no">04</span><div><strong>二阶优化方法</strong><span lang="en">Second-Order Optimization Techniques</span></div><small>第 4 周</small></li>
-</ul></div></section>
-<section id="module-3"><div class="label">Module 3<small>第 5–8 周</small></div>
-<div class="body"><h2>线性模型</h2><p>从预测连续数值到划分类别，再看没有标签时怎样找出数据中的结构。</p><ul class="chapters">
-<li><span class="no">05</span><div><strong>线性回归</strong><span lang="en">Linear Regression</span></div><small>第 5 周</small></li>
-<li><span class="no">06</span><div><strong>线性二分类</strong><span lang="en">Linear Two-Class Classification</span></div><small>第 6 周</small></li>
-<li><span class="no">07</span><div><strong>线性多分类</strong><span lang="en">Linear Multi-Class Classification</span></div><small>第 7 周</small></li>
-<li><span class="no">08</span><div><strong>线性无监督学习</strong><span lang="en">Linear Unsupervised Learning</span></div><small>第 8 周</small></li>
-</ul></div></section>
-<section id="module-4"><div class="label">Module 4<small>第 9–12 周</small></div>
-<div class="body"><h2>特征与泛化</h2><p>改变输入的表示方式，观察决策边界和验证误差如何变化。第 11 章分两周讲授。</p><ul class="chapters">
-<li><span class="no">09</span><div><strong>特征工程与特征选择</strong><span lang="en">Feature Engineering and Selection</span></div><small>第 9 周</small></li>
-<li><span class="no">10</span><div><strong>非线性特征工程原理</strong><span lang="en">Principles of Nonlinear Feature Engineering</span></div><small>第 10 周</small></li>
-<li><span class="no">11</span><div><strong>特征学习原理</strong><span lang="en">Principles of Feature Learning</span></div><small>第 11–12 周</small></li>
-</ul></div></section>
-<section id="module-5"><div class="label">Module 5<small>第 13–15 周</small></div>
-<div class="body"><h2>核、网络与树</h2><p>比较三种刻画非线性关系的方法，检查它们各自在哪些样本上出错。</p><ul class="chapters">
-<li><span class="no">12</span><div><strong>核方法</strong><span lang="en">Kernel Methods</span></div><small>第 13 周</small></li>
-<li><span class="no">13</span><div><strong>全连接神经网络</strong><span lang="en">Fully Connected Neural Networks</span></div><small>第 14 周</small></li>
-<li><span class="no">14</span><div><strong>树模型</strong><span lang="en">Tree-Based Learners</span></div><small>第 15 周</small></li>
-</ul></div></section>
+</div>
+</section>
+<section id="module-2">
+<div class="label"><span data-zh="模块 2">Module 2</span><small data-zh="第 2–4 周">Weeks 2–4</small></div>
+<div class="body">
+<h2 data-zh="优化方法">Optimization Methods</h2>
+<p data-zh="怎样找到让损失更小的参数？比较只看函数值、利用梯度和利用曲率的三种方法。">How can we reduce a model’s loss? Compare methods that use function values alone with those that use gradients or curvature.</p>
+<ul class="chapters">
+<li><span class="no">02</span><strong data-zh="零阶优化方法">Zero-Order Optimization Techniques</strong><small data-zh="第 2 周">Week 2</small></li>
+<li><span class="no">03</span><strong data-zh="一阶优化方法">First-Order Optimization Techniques</strong><small data-zh="第 3 周">Week 3</small></li>
+<li><span class="no">04</span><strong data-zh="二阶优化方法">Second-Order Optimization Techniques</strong><small data-zh="第 4 周">Week 4</small></li>
+</ul>
+</div>
+</section>
+<section id="module-3">
+<div class="label"><span data-zh="模块 3">Module 3</span><small data-zh="第 5–8 周">Weeks 5–8</small></div>
+<div class="body">
+<h2 data-zh="线性模型">Linear Models</h2>
+<p data-zh="从预测连续数值到划分类别，再看没有标签时怎样找出数据中的结构。">Predict continuous values, classify observations, and discover structure in unlabeled data.</p>
+<ul class="chapters">
+<li><span class="no">05</span><strong data-zh="线性回归">Linear Regression</strong><small data-zh="第 5 周">Week 5</small></li>
+<li><span class="no">06</span><strong data-zh="线性二分类">Linear Two-Class Classification</strong><small data-zh="第 6 周">Week 6</small></li>
+<li><span class="no">07</span><strong data-zh="线性多分类">Linear Multi-Class Classification</strong><small data-zh="第 7 周">Week 7</small></li>
+<li><span class="no">08</span><strong data-zh="线性无监督学习">Linear Unsupervised Learning</strong><small data-zh="第 8 周">Week 8</small></li>
+</ul>
+</div>
+</section>
+<section id="module-4">
+<div class="label"><span data-zh="模块 4">Module 4</span><small data-zh="第 9–12 周">Weeks 9–12</small></div>
+<div class="body">
+<h2 data-zh="特征与泛化">Features and Generalization</h2>
+<p data-zh="改变输入的表示方式，观察决策边界和验证误差如何变化。第 11 章分两周讲授。">Change how the model represents its inputs and watch what happens to decision boundaries and validation error. Chapter 11 spans two weeks.</p>
+<ul class="chapters">
+<li><span class="no">09</span><strong data-zh="特征工程与特征选择">Feature Engineering and Selection</strong><small data-zh="第 9 周">Week 9</small></li>
+<li><span class="no">10</span><strong data-zh="非线性特征工程原理">Principles of Nonlinear Feature Engineering</strong><small data-zh="第 10 周">Week 10</small></li>
+<li><span class="no">11</span><strong data-zh="特征学习原理">Principles of Feature Learning</strong><small data-zh="第 11–12 周">Weeks 11–12</small></li>
+</ul>
+</div>
+</section>
+<section id="module-5">
+<div class="label"><span data-zh="模块 5">Module 5</span><small data-zh="第 13–15 周">Weeks 13–15</small></div>
+<div class="body">
+<h2 data-zh="核、网络与树">Kernels, Neural Networks and Trees</h2>
+<p data-zh="比较三种刻画非线性关系的方法，检查它们各自在哪些样本上出错。">Compare three ways to model nonlinear relationships and examine the cases each model gets wrong.</p>
+<ul class="chapters">
+<li><span class="no">12</span><strong data-zh="核方法">Kernel Methods</strong><small data-zh="第 13 周">Week 13</small></li>
+<li><span class="no">13</span><strong data-zh="全连接神经网络">Fully Connected Neural Networks</strong><small data-zh="第 14 周">Week 14</small></li>
+<li><span class="no">14</span><strong data-zh="树模型">Tree-Based Learners</strong><small data-zh="第 15 周">Week 15</small></li>
+</ul>
+</div>
+</section>
 </main>
-<footer class="wrap"><span>机器学习　·　2027 年春季学期</span><a href="#top">返回顶部 ↑</a></footer>
+<footer class="wrap"><span data-zh="机器学习　·　2027 年春季学期">Machine Learning　·　Spring 2027</span><a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a></footer>
 </body></html>
